@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog Component Library - papernest</title>
+<style>
+:root{
+  --pp:#5A52FF;--pp-l:#ECEAFF;--pp-d:#3D36CC;
+  --gr:#0FC4B2;--gr-l:#E7F9F7;
+  --ye:#FFB81D;--ye-l:#FFF7E8;
+  --n1:#F7F7F9;--n2:#EEEFF2;--n4:#B0B3C0;--n6:#63697F;--n9:#111827;
+  --wh:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--n1);color:var(--n9);font-size:14px;line-height:1.6}
+
+.hdr{background:var(--pp);padding:20px 28px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:200}
+.hdr-logo{width:32px;height:32px;flex-shrink:0}
+.hdr-text{color:#fff;flex:1}
+.hdr-title{font-size:17px;font-weight:800}
+.hdr-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:1px}
+.hdr-search{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:7px 12px;color:#fff;font-family:inherit;font-size:13px;outline:none;width:220px}
+.hdr-search::placeholder{color:rgba(255,255,255,.5)}
+.hdr-search:focus{background:rgba(255,255,255,.22)}
+
+.filter-bar{background:var(--wh);border-bottom:1px solid var(--n2);padding:12px 24px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:sticky;top:72px;z-index:190}
+.filter-btn{border:1.5px solid var(--n2);background:var(--wh);border-radius:20px;padding:5px 14px;font-size:12.5px;font-weight:600;cursor:pointer;color:var(--n6);transition:all .12s;font-family:inherit}
+.filter-btn:hover{border-color:var(--pp);color:var(--pp)}
+.filter-btn.on{background:var(--pp);border-color:var(--pp);color:#fff}
+.filter-label{font-size:11.5px;font-weight:700;color:var(--n4);text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
+
+.main{max-width:1100px;margin:0 auto;padding:24px 24px 80px;display:grid;grid-template-columns:280px 1fr;gap:20px;align-items:start}
+.sidebar{position:sticky;top:130px}
+.sidebar-section{margin-bottom:16px}
+.sidebar-title{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--n4);margin-bottom:8px}
+.sidebar-item{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;cursor:pointer;transition:background .1s;font-size:13px;color:var(--n6);font-weight:500}
+.sidebar-item:hover{background:var(--n2);color:var(--n9)}
+.sidebar-item.active{background:var(--pp-l);color:var(--pp-d);font-weight:700}
+.sidebar-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sidebar-count{margin-left:auto;background:var(--n2);border-radius:10px;padding:1px 7px;font-size:10.5px;font-weight:700;color:var(--n6)}
+
+.grid{display:flex;flex-direction:column;gap:16px}
+
+/* Component card */
+.comp-card{background:var(--wh);border-radius:14px;border:1px solid var(--n2);overflow:hidden;transition:box-shadow .15s}
+.comp-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.07)}
+.comp-card.hidden{display:none}
+
+.comp-header{padding:14px 18px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--n2)}
+.comp-category{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;border-radius:6px;padding:2px 8px}
+.comp-name{font-size:14px;font-weight:700;color:var(--n9)}
+.comp-desc{font-size:12px;color:var(--n6);margin-top:1px}
+.comp-actions{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.btn-preview{border:1.5px solid var(--n2);background:var(--wh);border-radius:7px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;color:var(--n6);font-family:inherit;transition:all .12s}
+.btn-preview:hover{border-color:var(--pp);color:var(--pp)}
+.btn-preview.on{background:var(--pp-l);border-color:var(--pp);color:var(--pp-d)}
+.btn-copy{background:var(--pp);color:#fff;border:none;border-radius:7px;padding:5px 14px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .12s}
+.btn-copy:hover{background:var(--pp-d)}
+.btn-copy.copied{background:var(--gr)}
+
+.comp-preview{display:none;padding:20px 18px;border-bottom:1px solid var(--n2);background:var(--n1)}
+.comp-preview.open{display:block}
+.comp-preview iframe{width:100%;border:none;background:#fff;border-radius:8px;display:block}
+
+.comp-code{background:#111827;padding:16px 18px;max-height:280px;overflow-y:auto;display:none}
+.comp-code.open{display:block}
+.comp-code pre{color:#c8d8f0;font-family:monospace;font-size:11.5px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin:0}
+
+.comp-toggle-code{background:none;border:none;padding:10px 18px;font-size:12px;color:var(--n4);cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:5px;width:100%}
+.comp-toggle-code:hover{color:var(--n6)}
+
+.empty-state{text-align:center;padding:60px 20px;color:var(--n4)}
+.empty-state p{font-size:15px;font-weight:700;margin-bottom:6px;color:var(--n6)}
+
+@media(max-width:768px){.main{grid-template-columns:1fr}.sidebar{position:static}}
+</style>
+</head>
+<body>
+<script>
+(function(){
+  var PW='OffPage2026!';var KEY='ppn_auth';var DAYS=7;
+  function ok(){try{var d=JSON.parse(localStorage.getItem(KEY));return d&&d.expires>Date.now()}catch(e){return false}}
+  function save(){localStorage.setItem(KEY,JSON.stringify({expires:Date.now()+DAYS*864e5}))}
+  function check(){var v=document.getElementById('ppn-pw').value;if(v===PW){save();document.getElementById('ppn-gate').style.opacity='0';setTimeout(function(){document.getElementById('ppn-gate').remove();document.body.style.overflow=''},260)}else{var e=document.getElementById('ppn-err');e.textContent='Incorrect password. Try again.';document.getElementById('ppn-pw').value='';setTimeout(function(){e.textContent=''},3000)}}
+  function gate(){var d=document.createElement('div');d.id='ppn-gate';d.style.cssText='position:fixed;inset:0;background:#5A52FF;display:flex;align-items:center;justify-content:center;z-index:99999;font-family:"Segoe UI",sans-serif;transition:opacity .25s';d.innerHTML='<div style="background:#fff;border-radius:20px;padding:40px 36px;max-width:360px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,.25)"><svg width="48" height="48" viewBox="0 0 302 302" fill="none" style="margin-bottom:20px"><rect width="302" height="302" rx="151" fill="#5A52FF"/><path d="M161.506 57.0209C128.584 57.0209 101.472 82.6075 99.2588 115.524C99.2588 116.216 99.2588 117.046 99.2588 117.737V231.84C99.2588 239.17 105.069 244.979 112.4 244.979C119.731 244.979 125.541 239.17 125.541 231.84V119.95C125.541 99.4809 142.417 83.299 162.198 83.299C181.978 83.299 198.854 100.172 198.854 119.95C198.854 139.728 181.978 156.463 162.198 156.463C154.866 156.463 149.056 162.272 149.056 169.602C149.056 176.932 154.866 182.741 162.198 182.741C195.811 182.741 225.136 154.25 225.136 119.812C225.136 85.3736 195.119 57.0209 161.506 57.0209Z" fill="white"/></svg><p style="font-size:18px;font-weight:800;color:#111827;margin:0 0 6px">papernest Off-Page</p><p style="font-size:13px;color:#63697F;margin:0 0 24px">Enter your team password to continue</p><input id="ppn-pw" type="password" placeholder="Password" autocomplete="current-password" style="width:100%;border:2px solid #EEEFF2;border-radius:10px;padding:11px 14px;font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;margin-bottom:10px" onkeydown="if(event.key===\'Enter\')window.ppnCheck()"><div id="ppn-err" style="color:#DC2626;font-size:12px;min-height:18px;margin-bottom:8px"></div><button onclick="window.ppnCheck()" style="width:100%;background:#5A52FF;color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit">Access →</button><p style="font-size:11px;color:#B0B3C0;margin:16px 0 0">Session lasts 7 days · papernest internal tools</p></div>';document.body.style.overflow='hidden';document.body.appendChild(d);setTimeout(function(){document.getElementById('ppn-pw').focus()},50)}
+  window.ppnCheck=check;if(!ok())gate();
+})();
+</script>
+
+
+<div class="hdr">
+  <svg class="hdr-logo" viewBox="0 0 302 302" fill="none"><rect width="302" height="302" rx="151" fill="white" opacity="0.15"/><path d="M161.506 57.0209C128.584 57.0209 101.472 82.6075 99.2588 115.524C99.2588 116.216 99.2588 117.046 99.2588 117.737V231.84C99.2588 239.17 105.069 244.979 112.4 244.979C119.731 244.979 125.541 239.17 125.541 231.84V119.95C125.541 99.4809 142.417 83.299 162.198 83.299C181.978 83.299 198.854 100.172 198.854 119.95C198.854 139.728 181.978 156.463 162.198 156.463C154.866 156.463 149.056 162.272 149.056 169.602C149.056 176.932 154.866 182.741 162.198 182.741C195.811 182.741 225.136 154.25 225.136 119.812C225.136 85.3736 195.119 57.0209 161.506 57.0209Z" fill="white"/></svg>
+  <div class="hdr-text">
+    <div class="hdr-title">Blog Component Library</div>
+    <div class="hdr-sub">Copy-paste HTML components for papernest blog posts</div>
+  </div>
+  <input class="hdr-search" type="text" id="search-input" placeholder="Search components..." oninput="filterComponents()">
+</div>
+
+<div class="filter-bar">
+  <span class="filter-label">Filter:</span>
+  <button class="filter-btn on" onclick="setFilter('all',this)">All</button>
+  <button class="filter-btn" onclick="setFilter('chart',this)">Charts</button>
+  <button class="filter-btn" onclick="setFilter('text',this)">Text blocks</button>
+  <button class="filter-btn" onclick="setFilter('structure',this)">Structure</button>
+  <button class="filter-btn" onclick="setFilter('press',this)">Press</button>
+</div>
+
+<div id="css-banner" style="background:#1a1a2e;padding:12px 24px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+  <span style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:#BDD53D;flex-shrink:0">⚠ Step 1 — Always paste this first</span>
+  <span style="font-size:12.5px;color:#a8d8ff;flex:1">The Shared CSS must be at the top of every WordPress article that uses these components. Without it, nothing renders correctly.</span>
+  <button onclick="copySharedCSS(this)" style="background:#BDD53D;color:#1a1a2e;border:none;border-radius:7px;padding:7px 16px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;flex-shrink:0;transition:background .12s">Copy Shared CSS</button>
+</div>
+<div class="main">
+  <div class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Charts</div>
+      <div id="nav-charts"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Text blocks</div>
+      <div id="nav-text"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Structure</div>
+      <div id="nav-structure"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Press</div>
+      <div id="nav-press"></div>
+    </div>
+  </div>
+
+  <div class="grid" id="comp-grid">
+    <div class="empty-state" id="empty-state" style="display:none">
+      <p>No components found</p>
+      <span>Try a different search term</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── SHARED CSS ───
+// This CSS must be included at the top of any article page that uses these components
+const SHARED_CSS = `<style>
+:root{--primary:#4841CB;--green:#01AD99;--body-text:#63697F;--heading:#1a1a2e;--bg:#fff}
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',sans-serif;color:var(--body-text);line-height:1.7;background:var(--bg)}
+
+/* Conclusions box */
+.conclusions-box{background:#f4f6ff;border-left:5px solid var(--primary);border-radius:10px;padding:24px 28px;margin:32px 0}
+.box-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--primary);margin-bottom:14px}
+.conclusions-grid{display:flex;flex-direction:column;gap:10px}
+.conclusion-item{display:flex;align-items:flex-start;gap:10px;font-size:14.5px;color:var(--heading)}
+.check{flex-shrink:0;font-size:16px}
+
+/* Callout purple */
+.callout-purple{background:#f4f0ff;border-left:5px solid var(--primary);border-radius:8px;padding:20px 24px;margin:28px 0;font-size:15px;color:var(--heading);line-height:1.7;font-style:italic}
+
+/* Quote */
+.quote-block{background:#f4f6ff;border-left:6px solid #6C75F4;padding:20px;border-radius:8px;margin:25px 0;font-size:15px;color:var(--heading);line-height:1.7}
+
+/* Chart wrap */
+.chart-wrap{background:#fff;border-radius:12px;border:1px solid #e8eaf0;padding:24px;margin:28px 0;box-shadow:0 2px 12px rgba(0,0,0,.05)}
+.chart-title{font-size:15px;font-weight:800;color:var(--heading);margin-bottom:4px}
+.chart-subtitle{font-size:12px;color:var(--body-text);margin-bottom:18px}
+
+/* Horizontal bar chart */
+.hbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;position:relative}
+.hbar-label{width:110px;flex-shrink:0;font-size:12px;color:var(--heading);font-weight:600;line-height:1.3}
+.hbar-label .eff{font-size:10px;font-weight:400;color:var(--body-text)}
+.hbar-track{flex:1;position:relative;height:34px;background:#f0f2f8;border-radius:4px;overflow:visible}
+.hbar-fill{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11.5px;font-weight:700;color:#fff;white-space:nowrap;position:relative;cursor:pointer;transition:filter .1s}
+.hbar-fill:hover{filter:brightness(1.08)}
+.hbar-fill.g{background:var(--primary)}
+.hbar-fill.aplus{background:var(--green)}
+.hbar-value{width:60px;flex-shrink:0;font-size:12.5px;font-weight:700;color:var(--heading);text-align:right}
+.hbar-separator{border:none;border-top:1px dashed #e0e0e0;margin:14px 0}
+.tooltip-box{display:none;position:absolute;left:0;top:calc(100% + 6px);background:#1a1a2e;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;line-height:1.5;z-index:10;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.25);pointer-events:none}
+.hbar-fill:hover .tooltip-box,.hbar-fill:focus .tooltip-box{display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--body-text)}
+.legend-dot{width:10px;height:10px;border-radius:50%}
+
+/* Ranking */
+.ranking-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;margin-bottom:8px}
+.ranking-item.eff{background:#e8fff9;border:1px solid #b2f0e4}
+.ranking-item.ineff{background:#fef2f2;border:1px solid #fecaca}
+.ranking-num{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;background:#888}
+.ranking-item.eff .ranking-num{background:var(--green)}
+.ranking-item.ineff .ranking-num{background:#e55}
+.ranking-info{flex:1}
+.ranking-name{font-size:13.5px;font-weight:700;color:var(--heading)}
+.ranking-detail{font-size:12px;color:var(--body-text)}
+.ranking-badge{font-size:10px;font-weight:800;border-radius:5px;padding:2px 8px;flex-shrink:0}
+.badge-a{background:#d1faf3;color:#007a6a}
+.badge-g{background:#fee2e2;color:#b91c1c}
+.ranking-cost{font-size:15px;font-weight:800;flex-shrink:0;min-width:72px;text-align:right}
+.ranking-item.eff .ranking-cost{color:var(--green)}
+.ranking-item.ineff .ranking-cost{color:#dc2626}
+
+/* Tips grid */
+.tips-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.tip-item{display:flex;gap:12px;align-items:flex-start;background:#f8f9ff;border-radius:10px;padding:16px}
+.tip-icon{font-size:22px;flex-shrink:0;margin-top:2px}
+.tip-title{font-size:13.5px;font-weight:700;color:var(--heading);margin-bottom:4px}
+.tip-desc{font-size:13px;color:var(--body-text);line-height:1.6;margin:0}
+
+/* Vertical bar chart (3 bars) */
+.vbar-wrap{display:flex;gap:0;width:100%}
+.vbar-axis{width:60px;flex-shrink:0;position:relative;height:268px}
+.vbar-axis span{position:absolute;right:6px;font-size:11px;color:#bbb}
+.vbar-area{flex:1;position:relative;height:268px}
+.vbar-gridline{position:absolute;left:0;right:0;height:1px;background:#e8e8e8}
+.vbar-baseline{position:absolute;left:0;right:0;height:2px;background:#ccc}
+.vbar-col{position:absolute;bottom:0;display:flex;flex-direction:column;align-items:flex-end}
+.vbar-bar{width:100%;border-radius:6px 6px 0 0;cursor:pointer;transition:filter .1s;position:relative}
+.vbar-bar:hover{filter:brightness(1.12)}
+.vbar-vallabel{position:absolute;bottom:100%;padding-bottom:4px;width:100%;text-align:center;font-size:11px;font-weight:800}
+.vbar-xlabel{position:absolute;top:236px;text-align:center;font-size:11px;font-weight:700;color:#555}
+.vbar-tip{position:fixed;background:#1a1a2e;color:#fff;font-size:12px;padding:8px 13px;border-radius:8px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:99;line-height:1.5;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+
+/* Press contact */
+.press-contact{border:1px solid #e0e0e0;border-radius:8px;padding:20px;max-width:600px;background:#f9f9f9;margin:32px 0}
+
+/* Methodology */
+.methodology-section{border-top:1px solid #e0e0e0;margin-top:40px;padding-top:24px}
+.methodology-section h3{font-size:17px;color:var(--heading);margin-bottom:8px}
+.methodology-section ul{font-size:13.5px;font-style:italic;line-height:1.7;padding-left:20px;color:var(--body-text)}
+
+/* Section divider */
+.section-divider{border:none;border-top:1px solid #e8eaf0;margin:36px 0}
+<\/style>`;
+
+// ─── COMPONENTS ───
+const COMPONENTS = [
+  // ── CHARTS ────────────────────────────────────────────────────────────────
+  {
+    id:'c-vbar3',
+    category:'chart',
+    name:'Vertical bar chart — 3 bars with delta',
+    desc:'Annual cost comparison. Shows % change between bar 1 and bar 2.',
+    tags:['bar','vertical','comparison','annual','factura'],
+    html:`<div id="vbar3-wrap" style="font-family:'Segoe UI',sans-serif;max-width:560px;margin:0 auto;background:#fff;border-radius:12px;padding:20px">
+  <p style="font-size:17px;font-weight:800;color:#1a1a2e;text-align:center;margin:0 0 4px">Facture annuelle moyenne de gaz</p>
+  <p style="font-size:12px;color:#999;text-align:center;margin:0 0 16px">Tarif Chauffage (B1) · 11 200 kWh/an</p>
+  <div id="vbar3-tip" class="vbar-tip"></div>
+  <div class="vbar-wrap">
+    <div class="vbar-axis">
+      <span style="top:2px">1 800 €</span>
+      <span style="top:57px">1 350 €</span>
+      <span style="top:112px">900 €</span>
+      <span style="top:167px">450 €</span>
+      <span style="top:220px">0 €</span>
+    </div>
+    <div class="vbar-area">
+      <div class="vbar-gridline" style="top:0"></div>
+      <div class="vbar-gridline" style="top:55px"></div>
+      <div class="vbar-gridline" style="top:110px"></div>
+      <div class="vbar-gridline" style="top:165px"></div>
+      <div class="vbar-baseline" style="top:220px"></div>
+      <!-- BAR 1: data-h = round((value/ymax)*220). ymax=1800 -->
+      <div class="vbar-col" style="left:8%;width:18%;bottom:0;height:220px">
+        <div class="vbar-bar" data-label="2021" data-val="809,83 €" style="height:99px;background:#443DBF"
+          onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2021</strong><br>809,83 €';t.style.opacity=1"
+          onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
+          onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
+      </div>
+      <span class="vbar-vallabel" style="bottom:105px;left:8%;width:18%;color:#443DBF">809,83 €</span>
+      <span class="vbar-xlabel" style="left:8%;width:18%">2021</span>
+      <!-- BAR 2 -->
+      <div class="vbar-col" style="left:39%;width:18%;bottom:0;height:220px">
+        <div class="vbar-bar" data-label="2025" data-val="1 535,31 €" style="height:188px;background:#009A88"
+          onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2025</strong><br>1 535,31 €';t.style.opacity=1"
+          onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
+          onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
+      </div>
+      <span class="vbar-vallabel" style="bottom:194px;left:39%;width:18%;color:#009A88">1 535,31 €</span>
+      <span class="vbar-xlabel" style="left:39%;width:18%">2025</span>
+      <!-- BAR 3 -->
+      <div class="vbar-col" style="left:70%;width:18%;bottom:0;height:220px">
+        <div class="vbar-bar" data-label="2026" data-val="1 598,23 €" style="height:195px;background:#BDD53D"
+          onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2026</strong><br>1 598,23 €';t.style.opacity=1"
+          onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
+          onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
+      </div>
+      <span class="vbar-vallabel" style="bottom:201px;left:70%;width:18%;color:#BDD53D">1 598,23 €</span>
+      <span class="vbar-xlabel" style="left:70%;width:18%">2026</span>
+      <!-- DELTA -->
+      <div style="position:absolute;left:8%;width:51%;top:18px;display:flex;align-items:center;pointer-events:none">
+        <div style="flex:1;height:1px;background:#e0e0e0;margin:0 4px"></div>
+        <span style="font-size:10px;color:#c0504d;font-weight:700;white-space:nowrap;background:#fff;padding:0 4px">+89.6%</span>
+        <div style="flex:1;height:1px;background:#e0e0e0;margin:0 4px"></div>
+      </div>
+    </div>
+  </div>
+</div>`
+  },
+  {
+    id:'c-hbar',
+    category:'chart',
+    name:'Horizontal bar chart — class G vs A+++',
+    desc:'Compares two efficiency classes across home sizes. Tooltips on hover.',
+    tags:['bar','horizontal','efficiency','AC','gráfico'],
+    html:`<div class="chart-wrap">
+  <div class="chart-title">Fig. 1 — Coste adicional al bajar de 26°C a 20°C, por vivienda y clase</div>
+  <div class="chart-subtitle">Diferencia de coste (€) en 93 días · pasa el cursor para más detalle</div>
+  <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Estudio · 45 m²</div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill g" style="width:36.6%">+26,07 €
+        <div class="tooltip-box">Estudio G · <strong>+26,07 €</strong> al bajar de 26°C a 20°C<br>≈ +4,35 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">26,07 €</div>
+  </div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill aplus" style="width:10.3%">+7,35 €
+        <div class="tooltip-box">Estudio A+++ · <strong>+7,35 €</strong> al bajar de 26°C a 20°C<br>≈ +1,23 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">7,35 €</div>
+  </div>
+  <hr class="hbar-separator">
+  <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Piso · 90 m²</div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill g" style="width:73.2%">+52,14 €
+        <div class="tooltip-box">Piso G · <strong>+52,14 €</strong> al bajar de 26°C a 20°C<br>≈ +8,69 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">52,14 €</div>
+  </div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill aplus" style="width:20.6%">+14,70 €
+        <div class="tooltip-box">Piso A+++ · <strong>+14,70 €</strong> al bajar de 26°C a 20°C<br>≈ +2,45 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">14,70 €</div>
+  </div>
+  <hr class="hbar-separator">
+  <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Villa · 140 m²</div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill g" style="width:100%">+71,46 €
+        <div class="tooltip-box">Villa G · <strong>+71,46 €</strong> al bajar de 26°C a 20°C<br>≈ +11,91 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">71,46 €</div>
+  </div>
+  <div class="hbar-row">
+    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
+    <div class="hbar-track">
+      <div class="hbar-fill aplus" style="width:28.3%">+20,16 €
+        <div class="tooltip-box">Villa A+++ · <strong>+20,16 €</strong> al bajar de 26°C a 20°C<br>≈ +3,36 € por grado</div>
+      </div>
+    </div>
+    <div class="hbar-value">20,16 €</div>
+  </div>
+  <div class="legend" style="margin-top:16px">
+    <div class="legend-item"><div class="legend-dot" style="background:#4841CB"></div>Clase G (ineficiente)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#01AD99"></div>Clase A+++ (eficiente)</div>
+  </div>
+</div>`
+  },
+  {
+    id:'c-ranking',
+    category:'chart',
+    name:'Ranking list — 6 items eff/ineff',
+    desc:'Ranked comparison showing efficient vs inefficient options. Green/red colour coding.',
+    tags:['ranking','lista','efficiency','comparison'],
+    html:`<div class="chart-wrap">
+  <div class="chart-title">Fig. 4 — Ranking de las seis combinaciones por coste estacional a 26°C</div>
+  <div class="chart-subtitle">De menor a mayor gasto · PVPC 0,129 €/kWh</div>
+  <div class="ranking-item eff">
+    <div class="ranking-num">1</div>
+    <div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">El más barato de operar en verano</div></div>
+    <span class="ranking-badge badge-a">A+++</span>
+    <div class="ranking-cost">12,27 €</div>
+  </div>
+  <div class="ranking-item eff">
+    <div class="ranking-num">2</div>
+    <div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">Menos de la mitad que el estudio G</div></div>
+    <span class="ranking-badge badge-a">A+++</span>
+    <div class="ranking-cost">27,27 €</div>
+  </div>
+  <div class="ranking-item eff">
+    <div class="ranking-num">3</div>
+    <div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">Más barata que un piso G con 50 m² menos</div></div>
+    <span class="ranking-badge badge-a">A+++</span>
+    <div class="ranking-cost">49,24 €</div>
+  </div>
+  <div class="ranking-item ineff">
+    <div class="ranking-num">4</div>
+    <div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">Más caro que una villa A+++ con 95 m² más</div></div>
+    <span class="ranking-badge badge-g">G</span>
+    <div class="ranking-cost">43,45 €</div>
+  </div>
+  <div class="ranking-item ineff">
+    <div class="ranking-num">5</div>
+    <div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">El doble que la misma villa eficiente</div></div>
+    <span class="ranking-badge badge-g">G</span>
+    <div class="ranking-cost">96,57 €</div>
+  </div>
+  <div class="ranking-item ineff">
+    <div class="ranking-num">6</div>
+    <div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">El escenario de mayor gasto estacional</div></div>
+    <span class="ranking-badge badge-g">G</span>
+    <div class="ranking-cost">174,40 €</div>
+  </div>
+</div>`
+  },
+
+  // ── TEXT BLOCKS ────────────────────────────────────────────────────────────
+  {
+    id:'t-conclusions',
+    category:'text',
+    name:'Conclusions box',
+    desc:'Blue left-border box listing 3–5 key findings with checkmarks.',
+    tags:['conclusions','box','hallazgos','checkmarks','resumen'],
+    html:`<div class="conclusions-box">
+  <div class="box-label">Principales conclusiones</div>
+  <div class="conclusions-grid">
+    <div class="conclusion-item"><span class="check">✅</span><span>La diferencia entre un equipo G y un A+++ a 20°C puede superar los <strong>100 € en un piso de 90 m²</strong> durante el verano.</span></div>
+    <div class="conclusion-item"><span class="check">✅</span><span>Cada grado adicional de frío cuesta entre <strong>1,23 € y 11,91 €</strong> por temporada.</span></div>
+    <div class="conclusion-item"><span class="check">✅</span><span>Un equipo A+++ consume un <strong>71,8% menos</strong> que uno G para producir el mismo frío.</span></div>
+    <div class="conclusion-item"><span class="check">✅</span><span>Un piso eficiente de 90 m² puede <strong>gastar menos</strong> que un estudio ineficiente de 45 m².</span></div>
+  </div>
+</div>`
+  },
+  {
+    id:'t-callout',
+    category:'text',
+    name:'Callout box (purple)',
+    desc:'Purple left-border box for key context or framing paragraphs.',
+    tags:['callout','box','purple','contexto','intro'],
+    html:`<div class="callout-purple">
+  La pregunta no es solo cuánto cuesta encender el aire acondicionado, sino cuánto cambia el recibo cuando se pide más frío. Mantener la vivienda a 26 °C no tiene el mismo impacto energético que hacerlo a 24 °C, 22 °C o 20 °C durante toda la temporada.
+</div>`
+  },
+  {
+    id:'t-quote',
+    category:'text',
+    name:'Analyst quote — Óscar Pacheco',
+    desc:'Attribution quote block with analyst signature. Replace quote text as needed.',
+    tags:['quote','cita','oscar','analyst','firma'],
+    html:`<div class="quote-block">
+  <em>"El calor no solo dispara el termómetro: también dispara la factura de la luz. Unos grados menos en el termostato pueden parecer inofensivos, pero su coste se acumula durante todo el verano. Y, a igualdad de confort, la clase energética del aparato sigue siendo, con diferencia, el factor que más pesa en el consumo."</em><br><br>
+  <strong>— Óscar Pacheco, analista de energía, Papernest.</strong>
+</div>`
+  },
+  {
+    id:'t-quote-fr',
+    category:'text',
+    name:'Analyst quote — Romane Rigaud (FR)',
+    desc:'Same quote format, attributed to Romane for French market articles.',
+    tags:['quote','cita','romane','analyst','france','french'],
+    html:`<div class="quote-block">
+  <em>"La facture de gaz ne dépend pas seulement du tarif réglementé — elle dépend aussi de la façon dont le logement est chauffé. Passer d'un contrat B0 à B1 représente une différence significative, mais c'est surtout l'efficacité énergétique du logement qui détermine le coût réel pour le ménage."</em><br><br>
+  <strong>— Romane Rigaud, analyste énergie, Papernest.</strong>
+</div>`
+  },
+
+  // ── STRUCTURE ─────────────────────────────────────────────────────────────
+  {
+    id:'s-tips',
+    category:'structure',
+    name:'Tips grid — 6 items (2 columns)',
+    desc:'Two-column tips section. Each item has an emoji icon, title, and description.',
+    tags:['tips','consejos','grid','2col','icons'],
+    html:`<div class="tips-grid">
+  <div class="tip-item">
+    <div class="tip-icon">🌡️</div>
+    <div>
+      <div class="tip-title">Mantén 26°C como referencia</div>
+      <p class="tip-desc">Es la temperatura recomendada para un uso eficiente. Reduce el salto térmico frente al exterior y limita la factura sin sacrificar el confort.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-icon">🔧</div>
+    <div>
+      <div class="tip-title">Limpia los filtros antes de la temporada</div>
+      <p class="tip-desc">Los filtros sucios pueden reducir la eficiencia del equipo. Una limpieza anual mejora el rendimiento y prolonga la vida útil del aparato.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-icon">🌙</div>
+    <div>
+      <div class="tip-title">Aprovecha la ventilación nocturna</div>
+      <p class="tip-desc">Ventila la vivienda de madrugada para reducir la carga térmica y disminuir el tiempo de funcionamiento del equipo durante el día.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-icon">🪟</div>
+    <div>
+      <div class="tip-title">Refuerza las sombras</div>
+      <p class="tip-desc">Persianas, toldos y cortinas pueden reducir el aporte solar. Cerrarlas en las horas de máxima insolación tiene el mayor impacto al menor coste.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-icon">♻️</div>
+    <div>
+      <div class="tip-title">Prioriza equipos de alta eficiencia</div>
+      <p class="tip-desc">Cuando haya sustitución, la clase energética es el factor clave. Un A+++ consume un 71,8% menos que un G para el mismo trabajo de refrigeración.</p>
+    </div>
+  </div>
+  <div class="tip-item">
+    <div class="tip-icon">⏰</div>
+    <div>
+      <div class="tip-title">Usa el modo programado</div>
+      <p class="tip-desc">Programa el encendido antes de llegar y el apagado antes de salir. Evita bajadas bruscas que obligan al equipo a trabajar a plena potencia.</p>
+    </div>
+  </div>
+</div>`
+  },
+  {
+    id:'s-methodology',
+    category:'structure',
+    name:'Methodology section',
+    desc:'Standard italic methodology block. Placed after the article content.',
+    tags:['methodology','metodologia','metodología','footer','italic'],
+    html:`<div class="methodology-section">
+  <h3>Metodología</h3>
+  <p style="font-size:14px;font-style:italic;margin-bottom:8px">El análisis se basa en:</p>
+  <ul>
+    <li>Precio medio del PVPC en 2026: 0,129 €/kWh (sin IVA ni impuestos eléctricos)</li>
+    <li>Coeficiente de eficiencia estacional (SEER): 8,5 para clase A+++ y 2,4 para clase G</li>
+    <li>Temporada de refrigeración: 93 días (junio, julio y agosto)</li>
+    <li>Tres escenarios de vivienda: estudio de 45 m², piso de 90 m², villa de 140 m²</li>
+    <li>Factor de emisiones del mix eléctrico español: 0,258 kgCO₂/kWh (MITECO 2025)</li>
+  </ul>
+</div>`
+  },
+  {
+    id:'s-divider',
+    category:'structure',
+    name:'Section divider',
+    desc:'Simple horizontal rule for separating article sections.',
+    tags:['divider','separator','hr','section'],
+    html:`<hr class="section-divider">`
+  },
+
+  // ── PRESS ─────────────────────────────────────────────────────────────────
+  {
+    id:'p-contact-es',
+    category:'press',
+    name:'Press contact block — Spain',
+    desc:'Standard press contact footer. Óscar Pacheco, Spain.',
+    tags:['press','prensa','contact','oscar','spain','footer'],
+    html:`<hr style="margin:40px 0">
+<h3 style="font-size:17px;margin-bottom:16px;color:#1a1a2e">Contacto de prensa</h3>
+<div class="press-contact">
+  <div style="display:flex;align-items:center;margin-bottom:10px">
+    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/27/2025/08/cropped-cropped-cropped-favicon-papernest.png" alt="Papernest" style="width:40px;height:40px;margin-right:15px">
+    <strong style="color:#5a52ff;font-size:17px">Departamento de prensa</strong>
+  </div>
+  <p style="margin:5px 0"><strong>Óscar Pacheco</strong></p>
+  <p style="margin:5px 0;color:#63697F">Responsable de prensa España</p>
+  <p style="margin:5px 0;color:#63697F">📧 oscar.pacheco@papernest.com</p>
+  <p style="margin:5px 0;color:#63697F">📞 +34 692 876 566</p>
+</div>`
+  },
+  {
+    id:'p-contact-fr',
+    category:'press',
+    name:'Press contact block — France',
+    desc:'Standard press contact footer. Romane Rigaud, France.',
+    tags:['press','presse','contact','romane','france','footer'],
+    html:`<hr style="margin:40px 0">
+<h3 style="font-size:17px;margin-bottom:16px;color:#1a1a2e">Contact presse</h3>
+<div class="press-contact">
+  <div style="display:flex;align-items:center;margin-bottom:10px">
+    <img src="https://d11o8pt3cttu38.cloudfront.net/wp-content/uploads/sites/27/2025/08/cropped-cropped-cropped-favicon-papernest.png" alt="Papernest" style="width:40px;height:40px;margin-right:15px">
+    <strong style="color:#5a52ff;font-size:17px">Service presse</strong>
+  </div>
+  <p style="margin:5px 0"><strong>Romane Rigaud</strong></p>
+  <p style="margin:5px 0;color:#63697F">Responsable presse France</p>
+  <p style="margin:5px 0;color:#63697F">📧 romane.rigaud@papernest.com</p>
+</div>`
+  },
+  {
+    id:'p-css',
+    category:'press',
+    name:'Shared CSS — paste at top of every article',
+    desc:'The CSS block that all other components depend on. Always paste this first in the WordPress HTML view.',
+    tags:['css','style','required','setup','first'],
+    html:SHARED_CSS
+  },
+  ,{
+    id:'t-infobox-table',
+    category:'text',
+    name:'Info box with comparison table',
+    desc:'Blue background box with intro text and a 3-column before/after table.',
+    tags:['table','tabla','infobox','comparison','before after','antes despues','gas','TUR'],
+    html:`<div style="background:#dbeff7;padding:20px;border-radius:12px;margin-bottom:30px">
+  <h3 style="margin-top:0;color:#1a1a2e">¿Qué cambia en la factura?</h3>
+  <p style="color:#63697F">El incremento de la factura no responde a un único factor. La revisión de julio combina la subida del precio regulado del gas con la recuperación del IVA al 21%, vigente desde el 1 de junio. El resultado es un aumento del importe final que pagan los consumidores.</p>
+  <div style="overflow:auto">
+    <table style="width:100%;border-collapse:collapse;border:1px solid #cdd8e0">
+      <tbody>
+        <tr>
+          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Concepto</td>
+          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Antes (ABR 2026)</td>
+          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Ahora (JUL 2026)</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Término variable TUR.2</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">3,613034 cent€/kWh</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">4,119908 cent€/kWh</td>
+        </tr>
+        <tr style="background:#f9f9f9">
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">IVA aplicado</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">10%</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">21%</td>
+        </tr>
+        <tr>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Factura mensual (hogar medio)</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">40,38 €</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">49,02 €</td>
+        </tr>
+        <tr style="background:#f0f4ff">
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0"><strong>Diferencia</strong></td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">-</td>
+          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0"><strong>+8,64 €/mes (+103,70 €/año)</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#777;margin-top:8px">Nota: La comparación refleja el efecto conjunto de la revisión de la TUR publicada el 1 de julio y de la recuperación del IVA al 21%, vigente desde el 1 de junio de 2026.</p>
+</div>`
+  },{
+    id:'t-impact-table',
+    category:'text',
+    name:'Impact by household profile table',
+    desc:'2-column table showing annual bill impact across household consumption profiles.',
+    tags:['table','tabla','impact','impacto','perfil','hogar','annual','anual'],
+    html:`<div style="overflow:auto;margin:24px 0">
+  <table style="width:100%;border-collapse:collapse;border:1px solid #e0e0e0">
+    <tbody>
+      <tr>
+        <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Perfil</td>
+        <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Impacto anual</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar pequeño (3.000 kWh/año)</td>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+37,53 €</td>
+      </tr>
+      <tr style="background:#f9f9f9">
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar medio (9.000 kWh/año)</td>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+103,70 €</td>
+      </tr>
+      <tr>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar grande (14.000 kWh/año)</td>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+154,85 €</td>
+      </tr>
+      <tr style="background:#f9f9f9">
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Chalet (20.000 kWh/año)</td>
+        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+222,71 €</td>
+      </tr>
+    </tbody>
+  </table>
+</div>`
+  }
+
+];
+
+// ─── CATEGORY CONFIG ───
+const CAT = {
+  chart:  {label:'Chart',   color:'#ECEAFF', text:'#3D36CC'},
+  text:   {label:'Text',    color:'#E7F9F7', text:'#0a6b64'},
+  structure:{label:'Structure',color:'#FFF7E8',text:'#7A5500'},
+  press:  {label:'Press',   color:'#FFF0F4', text:'#9D174D'},
+};
+
+let activeFilter = 'all';
+let searchQuery = '';
+
+// ─── RENDER GRID ───
+function renderGrid() {
+  const grid = document.getElementById('comp-grid');
+  // Remove old cards
+  grid.querySelectorAll('.comp-card').forEach(c => c.remove());
+
+  const q = searchQuery.toLowerCase();
+  let visible = 0;
+
+  COMPONENTS.forEach(comp => {
+    const matchFilter = activeFilter === 'all' || comp.category === activeFilter;
+    const matchSearch = !q || comp.name.toLowerCase().includes(q) ||
+      comp.desc.toLowerCase().includes(q) ||
+      comp.tags.some(t => t.toLowerCase().includes(q));
+
+    const card = document.createElement('div');
+    card.className = 'comp-card' + (!(matchFilter && matchSearch) ? ' hidden' : '');
+    card.id = 'card-' + comp.id;
+
+    const cat = CAT[comp.category];
+    card.innerHTML = `
+      <div class="comp-header">
+        <span class="comp-category" style="background:${cat.color};color:${cat.text}">${cat.label}</span>
+        <div>
+          <div class="comp-name">${comp.name}</div>
+          <div class="comp-desc">${comp.desc}</div>
+        </div>
+        <div class="comp-actions">
+          <button class="btn-preview" id="prev-btn-${comp.id}" onclick="togglePreview('${comp.id}')">Preview</button>
+          <button class="btn-copy" id="copy-btn-${comp.id}" onclick="copyComp('${comp.id}')">Copy HTML</button>
+        </div>
+      </div>
+      <div class="comp-preview" id="prev-${comp.id}">
+        <iframe id="iframe-${comp.id}" scrolling="no" style="min-height:120px"></iframe>
+      </div>
+      <button class="comp-toggle-code" onclick="toggleCode('${comp.id}')">
+        <span id="code-arrow-${comp.id}">▶</span> &nbsp;Show HTML code
+      </button>
+      <div class="comp-code" id="code-${comp.id}">
+        <pre id="pre-${comp.id}"></pre>
+      </div>`;
+
+    grid.appendChild(card);
+    if (matchFilter && matchSearch) visible++;
+  });
+
+  document.getElementById('empty-state').style.display = visible === 0 ? 'block' : 'none';
+}
+
+// ─── TOGGLE PREVIEW ───
+function togglePreview(id) {
+  const comp = COMPONENTS.find(c => c.id === id);
+  const prev = document.getElementById('prev-' + id);
+  const btn = document.getElementById('prev-btn-' + id);
+  const isOpen = prev.classList.contains('open');
+  prev.classList.toggle('open', !isOpen);
+  btn.classList.toggle('on', !isOpen);
+  btn.textContent = isOpen ? 'Preview' : 'Hide';
+  if (!isOpen) {
+    const iframe = document.getElementById('iframe-' + id);
+    if (!iframe.dataset.loaded) {
+      const doc = iframe.contentDocument || iframe.contentWindow.document;
+      doc.open();
+      doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8">' + SHARED_CSS + '<\/head><body style="padding:20px;margin:0">' + comp.html + '<\/body><\/html>');
+      doc.close();
+      iframe.dataset.loaded = '1';
+      setTimeout(() => {
+        const b = doc.body;
+        if (b) iframe.style.height = (b.scrollHeight + 32) + 'px';
+      }, 200);
+    }
+  }
+}
+
+// ─── TOGGLE CODE ───
+function toggleCode(id) {
+  const comp = COMPONENTS.find(c => c.id === id);
+  const block = document.getElementById('code-' + id);
+  const arrow = document.getElementById('code-arrow-' + id);
+  const isOpen = block.classList.contains('open');
+  block.classList.toggle('open', !isOpen);
+  arrow.textContent = isOpen ? '▶' : '▼';
+  if (!isOpen) {
+    document.getElementById('pre-' + id).textContent = comp.html;
+  }
+}
+
+// ─── COPY ───
+function copyComp(id) {
+  const comp = COMPONENTS.find(c => c.id === id);
+  navigator.clipboard.writeText(comp.html).then(() => {
+    const btn = document.getElementById('copy-btn-' + id);
+    btn.textContent = 'Copied ✓';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy HTML'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ─── FILTER ───
+function setFilter(cat, el) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+  el.classList.add('on');
+  renderGrid();
+}
+
+function filterComponents() {
+  searchQuery = document.getElementById('search-input').value;
+  renderGrid();
+}
+
+// ─── SIDEBAR NAV ───
+function buildSidebar() {
+  const cats = ['chart','text','structure','press'];
+  cats.forEach(cat => {
+    const comps = COMPONENTS.filter(c => c.category === cat);
+    const nav = document.getElementById('nav-' + cat + 's') || document.getElementById('nav-' + cat);
+    if (!nav) return;
+    nav.innerHTML = comps.map(c => `
+      <div class="sidebar-item" onclick="scrollToCard('${c.id}')">
+        <div class="sidebar-dot" style="background:${CAT[cat].text}"></div>
+        <span style="flex:1;font-size:12.5px">${c.name.split('—')[0].trim()}</span>
+      </div>`).join('');
+  });
+}
+
+function scrollToCard(id) {
+  const el = document.getElementById('card-' + id);
+  if (el) {
+    // Make sure it's visible
+    if (el.classList.contains('hidden')) {
+      activeFilter = 'all';
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('on'));
+      document.querySelector('.filter-btn').classList.add('on');
+      renderGrid();
+    }
+    setTimeout(() => {
+      document.getElementById('card-' + id)?.scrollIntoView({behavior:'smooth', block:'start'});
+    }, 50);
+  }
+}
+
+// ─── COPY SHARED CSS ───
+function copySharedCSS(btn) {
+  const cssComp = COMPONENTS.find(c => c.id === 'p-css');
+  if (!cssComp) return;
+  navigator.clipboard.writeText(cssComp.html).then(() => {
+    btn.textContent = 'Copied ✓';
+    btn.style.background = '#0FC4B2';
+    setTimeout(() => { btn.textContent = 'Copy Shared CSS'; btn.style.background = '#BDD53D'; }, 2500);
+  });
+}
+
+
+// ─── COPY SHARED CSS ───
+function copySharedCSS(btn) {
+  const cssComp = COMPONENTS.find(c => c.id === 'p-css');
+  if (!cssComp) return;
+  navigator.clipboard.writeText(cssComp.html).then(() => {
+    btn.textContent = 'Copied ✓';
+    btn.style.background = '#0FC4B2';
+    setTimeout(() => { btn.textContent = 'Copy Shared CSS'; btn.style.background = '#BDD53D'; }, 2500);
+  });
+}
+
+// ─── INIT ───
+renderGrid();
+buildSidebar();
+</script>
+</body>
+</html>
