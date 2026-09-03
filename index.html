@@ -103,6 +103,7 @@ body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--n1);color:
   <button class="filter-btn on" onclick="setFilter('all',this)">All</button>
   <button class="filter-btn" onclick="setFilter('chart',this)">Charts</button>
   <button class="filter-btn" onclick="setFilter('text',this)">Text blocks</button>
+  <button class="filter-btn" onclick="setFilter('table',this)">Tables</button>
   <button class="filter-btn" onclick="setFilter('structure',this)">Structure</button>
   <button class="filter-btn" onclick="setFilter('press',this)">Press</button>
 </div>
@@ -121,6 +122,10 @@ body{font-family:'Segoe UI',-apple-system,sans-serif;background:var(--n1);color:
     <div class="sidebar-section">
       <div class="sidebar-title">Text blocks</div>
       <div id="nav-text"></div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">Tables</div>
+      <div id="nav-table"></div>
     </div>
     <div class="sidebar-section">
       <div class="sidebar-title">Structure</div>
@@ -248,46 +253,38 @@ const COMPONENTS = [
   <div id="vbar3-tip" class="vbar-tip"></div>
   <div class="vbar-wrap">
     <div class="vbar-axis">
-      <span style="top:2px">1 800 €</span>
-      <span style="top:57px">1 350 €</span>
-      <span style="top:112px">900 €</span>
-      <span style="top:167px">450 €</span>
+      <span style="top:2px">1 800 €</span><span style="top:57px">1 350 €</span>
+      <span style="top:112px">900 €</span><span style="top:167px">450 €</span>
       <span style="top:220px">0 €</span>
     </div>
     <div class="vbar-area">
-      <div class="vbar-gridline" style="top:0"></div>
-      <div class="vbar-gridline" style="top:55px"></div>
-      <div class="vbar-gridline" style="top:110px"></div>
-      <div class="vbar-gridline" style="top:165px"></div>
+      <div class="vbar-gridline" style="top:0"></div><div class="vbar-gridline" style="top:55px"></div>
+      <div class="vbar-gridline" style="top:110px"></div><div class="vbar-gridline" style="top:165px"></div>
       <div class="vbar-baseline" style="top:220px"></div>
-      <!-- BAR 1: data-h = round((value/ymax)*220). ymax=1800 -->
       <div class="vbar-col" style="left:8%;width:18%;bottom:0;height:220px">
-        <div class="vbar-bar" data-label="2021" data-val="809,83 €" style="height:99px;background:#443DBF"
+        <div class="vbar-bar" style="height:99px;background:#443DBF"
           onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2021</strong><br>809,83 €';t.style.opacity=1"
           onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
           onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
       </div>
       <span class="vbar-vallabel" style="bottom:105px;left:8%;width:18%;color:#443DBF">809,83 €</span>
       <span class="vbar-xlabel" style="left:8%;width:18%">2021</span>
-      <!-- BAR 2 -->
       <div class="vbar-col" style="left:39%;width:18%;bottom:0;height:220px">
-        <div class="vbar-bar" data-label="2025" data-val="1 535,31 €" style="height:188px;background:#009A88"
+        <div class="vbar-bar" style="height:188px;background:#009A88"
           onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2025</strong><br>1 535,31 €';t.style.opacity=1"
           onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
           onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
       </div>
       <span class="vbar-vallabel" style="bottom:194px;left:39%;width:18%;color:#009A88">1 535,31 €</span>
       <span class="vbar-xlabel" style="left:39%;width:18%">2025</span>
-      <!-- BAR 3 -->
       <div class="vbar-col" style="left:70%;width:18%;bottom:0;height:220px">
-        <div class="vbar-bar" data-label="2026" data-val="1 598,23 €" style="height:195px;background:#BDD53D"
+        <div class="vbar-bar" style="height:195px;background:#BDD53D"
           onmouseenter="var t=document.getElementById('vbar3-tip');t.innerHTML='<strong>2026</strong><br>1 598,23 €';t.style.opacity=1"
           onmousemove="var t=document.getElementById('vbar3-tip');t.style.left=(event.clientX+12)+'px';t.style.top=(event.clientY-45)+'px'"
           onmouseleave="document.getElementById('vbar3-tip').style.opacity=0"></div>
       </div>
       <span class="vbar-vallabel" style="bottom:201px;left:70%;width:18%;color:#BDD53D">1 598,23 €</span>
       <span class="vbar-xlabel" style="left:70%;width:18%">2026</span>
-      <!-- DELTA -->
       <div style="position:absolute;left:8%;width:51%;top:18px;display:flex;align-items:center;pointer-events:none">
         <div style="flex:1;height:1px;background:#e0e0e0;margin:0 4px"></div>
         <span style="font-size:10px;color:#c0504d;font-weight:700;white-space:nowrap;background:#fff;padding:0 4px">+89.6%</span>
@@ -307,68 +304,17 @@ const COMPONENTS = [
   <div class="chart-title">Fig. 1 — Coste adicional al bajar de 26°C a 20°C, por vivienda y clase</div>
   <div class="chart-subtitle">Diferencia de coste (€) en 93 días · pasa el cursor para más detalle</div>
   <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Estudio · 45 m²</div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill g" style="width:36.6%">+26,07 €
-        <div class="tooltip-box">Estudio G · <strong>+26,07 €</strong> al bajar de 26°C a 20°C<br>≈ +4,35 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">26,07 €</div>
-  </div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill aplus" style="width:10.3%">+7,35 €
-        <div class="tooltip-box">Estudio A+++ · <strong>+7,35 €</strong> al bajar de 26°C a 20°C<br>≈ +1,23 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">7,35 €</div>
-  </div>
+  <div class="hbar-row"><div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div><div class="hbar-track"><div class="hbar-fill g" style="width:36.6%">+26,07 €<div class="tooltip-box">Estudio G · <strong>+26,07 €</strong> al bajar de 26°C a 20°C<br>≈ +4,35 € por grado</div></div></div><div class="hbar-value">26,07 €</div></div>
+  <div class="hbar-row"><div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div><div class="hbar-track"><div class="hbar-fill aplus" style="width:10.3%">+7,35 €<div class="tooltip-box">Estudio A+++ · <strong>+7,35 €</strong> al bajar de 26°C a 20°C<br>≈ +1,23 € por grado</div></div></div><div class="hbar-value">7,35 €</div></div>
   <hr class="hbar-separator">
   <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Piso · 90 m²</div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill g" style="width:73.2%">+52,14 €
-        <div class="tooltip-box">Piso G · <strong>+52,14 €</strong> al bajar de 26°C a 20°C<br>≈ +8,69 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">52,14 €</div>
-  </div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill aplus" style="width:20.6%">+14,70 €
-        <div class="tooltip-box">Piso A+++ · <strong>+14,70 €</strong> al bajar de 26°C a 20°C<br>≈ +2,45 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">14,70 €</div>
-  </div>
+  <div class="hbar-row"><div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div><div class="hbar-track"><div class="hbar-fill g" style="width:73.2%">+52,14 €<div class="tooltip-box">Piso G · <strong>+52,14 €</strong> al bajar de 26°C a 20°C<br>≈ +8,69 € por grado</div></div></div><div class="hbar-value">52,14 €</div></div>
+  <div class="hbar-row"><div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div><div class="hbar-track"><div class="hbar-fill aplus" style="width:20.6%">+14,70 €<div class="tooltip-box">Piso A+++ · <strong>+14,70 €</strong> al bajar de 26°C a 20°C<br>≈ +2,45 € por grado</div></div></div><div class="hbar-value">14,70 €</div></div>
   <hr class="hbar-separator">
   <div style="margin-bottom:5px;font-size:11px;font-weight:700;color:#1a1a2e;letter-spacing:0.8px;text-transform:uppercase">Villa · 140 m²</div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill g" style="width:100%">+71,46 €
-        <div class="tooltip-box">Villa G · <strong>+71,46 €</strong> al bajar de 26°C a 20°C<br>≈ +11,91 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">71,46 €</div>
-  </div>
-  <div class="hbar-row">
-    <div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div>
-    <div class="hbar-track">
-      <div class="hbar-fill aplus" style="width:28.3%">+20,16 €
-        <div class="tooltip-box">Villa A+++ · <strong>+20,16 €</strong> al bajar de 26°C a 20°C<br>≈ +3,36 € por grado</div>
-      </div>
-    </div>
-    <div class="hbar-value">20,16 €</div>
-  </div>
-  <div class="legend" style="margin-top:16px">
-    <div class="legend-item"><div class="legend-dot" style="background:#4841CB"></div>Clase G (ineficiente)</div>
-    <div class="legend-item"><div class="legend-dot" style="background:#01AD99"></div>Clase A+++ (eficiente)</div>
-  </div>
+  <div class="hbar-row"><div class="hbar-label">Clase G<br><span class="eff">SEER 2,4</span></div><div class="hbar-track"><div class="hbar-fill g" style="width:100%">+71,46 €<div class="tooltip-box">Villa G · <strong>+71,46 €</strong> al bajar de 26°C a 20°C<br>≈ +11,91 € por grado</div></div></div><div class="hbar-value">71,46 €</div></div>
+  <div class="hbar-row"><div class="hbar-label">Clase A+++<br><span class="eff">SEER 8,5</span></div><div class="hbar-track"><div class="hbar-fill aplus" style="width:28.3%">+20,16 €<div class="tooltip-box">Villa A+++ · <strong>+20,16 €</strong> al bajar de 26°C a 20°C<br>≈ +3,36 € por grado</div></div></div><div class="hbar-value">20,16 €</div></div>
+  <div class="legend" style="margin-top:16px"><div class="legend-item"><div class="legend-dot" style="background:#4841CB"></div>Clase G (ineficiente)</div><div class="legend-item"><div class="legend-dot" style="background:#01AD99"></div>Clase A+++ (eficiente)</div></div>
 </div>`
   },
   {
@@ -380,93 +326,127 @@ const COMPONENTS = [
     html:`<div class="chart-wrap">
   <div class="chart-title">Fig. 4 — Ranking de las seis combinaciones por coste estacional a 26°C</div>
   <div class="chart-subtitle">De menor a mayor gasto · PVPC 0,129 €/kWh</div>
-  <div class="ranking-item eff">
-    <div class="ranking-num">1</div>
-    <div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">El más barato de operar en verano</div></div>
-    <span class="ranking-badge badge-a">A+++</span>
-    <div class="ranking-cost">12,27 €</div>
-  </div>
-  <div class="ranking-item eff">
-    <div class="ranking-num">2</div>
-    <div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">Menos de la mitad que el estudio G</div></div>
-    <span class="ranking-badge badge-a">A+++</span>
-    <div class="ranking-cost">27,27 €</div>
-  </div>
-  <div class="ranking-item eff">
-    <div class="ranking-num">3</div>
-    <div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">Más barata que un piso G con 50 m² menos</div></div>
-    <span class="ranking-badge badge-a">A+++</span>
-    <div class="ranking-cost">49,24 €</div>
-  </div>
-  <div class="ranking-item ineff">
-    <div class="ranking-num">4</div>
-    <div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">Más caro que una villa A+++ con 95 m² más</div></div>
-    <span class="ranking-badge badge-g">G</span>
-    <div class="ranking-cost">43,45 €</div>
-  </div>
-  <div class="ranking-item ineff">
-    <div class="ranking-num">5</div>
-    <div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">El doble que la misma villa eficiente</div></div>
-    <span class="ranking-badge badge-g">G</span>
-    <div class="ranking-cost">96,57 €</div>
-  </div>
-  <div class="ranking-item ineff">
-    <div class="ranking-num">6</div>
-    <div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">El escenario de mayor gasto estacional</div></div>
-    <span class="ranking-badge badge-g">G</span>
-    <div class="ranking-cost">174,40 €</div>
-  </div>
+  <div class="ranking-item eff"><div class="ranking-num">1</div><div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">El más barato de operar en verano</div></div><span class="ranking-badge badge-a">A+++</span><div class="ranking-cost">12,27 €</div></div>
+  <div class="ranking-item eff"><div class="ranking-num">2</div><div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">Menos de la mitad que el estudio G</div></div><span class="ranking-badge badge-a">A+++</span><div class="ranking-cost">27,27 €</div></div>
+  <div class="ranking-item eff"><div class="ranking-num">3</div><div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">Más barata que un piso G con 50 m² menos</div></div><span class="ranking-badge badge-a">A+++</span><div class="ranking-cost">49,24 €</div></div>
+  <div class="ranking-item ineff"><div class="ranking-num">4</div><div class="ranking-info"><div class="ranking-name">Estudio · 45 m²</div><div class="ranking-detail">Más caro que una villa A+++ con 95 m² más</div></div><span class="ranking-badge badge-g">G</span><div class="ranking-cost">43,45 €</div></div>
+  <div class="ranking-item ineff"><div class="ranking-num">5</div><div class="ranking-info"><div class="ranking-name">Piso · 90 m²</div><div class="ranking-detail">El doble que la misma villa eficiente</div></div><span class="ranking-badge badge-g">G</span><div class="ranking-cost">96,57 €</div></div>
+  <div class="ranking-item ineff"><div class="ranking-num">6</div><div class="ranking-info"><div class="ranking-name">Villa · 140 m²</div><div class="ranking-detail">El escenario de mayor gasto estacional</div></div><span class="ranking-badge badge-g">G</span><div class="ranking-cost">174,40 €</div></div>
 </div>`
   },
 
   // ── TEXT BLOCKS ────────────────────────────────────────────────────────────
   {
-    id:'t-conclusions',
+    id:'t-callout-info',
     category:'text',
-    name:'Conclusions box',
-    desc:'Blue left-border box listing 3–5 key findings with checkmarks.',
-    tags:['conclusions','box','hallazgos','checkmarks','resumen'],
-    html:`<div class="conclusions-box">
-  <div class="box-label">Principales conclusiones</div>
-  <div class="conclusions-grid">
-    <div class="conclusion-item"><span class="check">✅</span><span>La diferencia entre un equipo G y un A+++ a 20°C puede superar los <strong>100 € en un piso de 90 m²</strong> durante el verano.</span></div>
-    <div class="conclusion-item"><span class="check">✅</span><span>Cada grado adicional de frío cuesta entre <strong>1,23 € y 11,91 €</strong> por temporada.</span></div>
-    <div class="conclusion-item"><span class="check">✅</span><span>Un equipo A+++ consume un <strong>71,8% menos</strong> que uno G para producir el mismo frío.</span></div>
-    <div class="conclusion-item"><span class="check">✅</span><span>Un piso eficiente de 90 m² puede <strong>gastar menos</strong> que un estudio ineficiente de 45 m².</span></div>
-  </div>
-</div>`
+    name:'ppn-callout — info (list)',
+    desc:'Info callout box with a title, description, and bullet list. Change type to success/warning/danger.',
+    tags:['callout','callout','box','info','list','conclusions','bullet','ppn'],
+    html:`<ppn-callout type="info" title="Principales conclusiones" list="[&quot;La diferencia entre clase G y A+++ puede superar los 100 € en un piso de 90 m².&quot;,&quot;Cada grado adicional de frío cuesta entre 1,23 € y 11,91 € por temporada.&quot;,&quot;Un equipo A+++ consume un 71,8% menos que uno G para el mismo trabajo.&quot;]">
+  Estos son los puntos clave del análisis de consumo energético del aire acondicionado durante el verano.
+</ppn-callout>`
   },
   {
-    id:'t-callout',
+    id:'t-callout-success',
     category:'text',
-    name:'Callout box (purple)',
-    desc:'Purple left-border box for key context or framing paragraphs.',
-    tags:['callout','box','purple','contexto','intro'],
-    html:`<div class="callout-purple">
+    name:'ppn-callout — success (green)',
+    desc:'Green callout for positive findings, tips, or recommendations.',
+    tags:['callout','success','green','box','tip','ppn'],
+    html:`<ppn-callout type="success" title="Consejo clave">
+  Mantener el termostato a 26°C en lugar de 20°C puede reducir el consumo del aire acondicionado hasta un 50% durante los meses de verano.
+</ppn-callout>`
+  },
+  {
+    id:'t-callout-warning',
+    category:'text',
+    name:'ppn-callout — warning (orange)',
+    desc:'Orange callout for caveats, notes, or important qualifications.',
+    tags:['callout','warning','orange','box','nota','aviso','ppn'],
+    html:`<ppn-callout type="warning" title="Nota metodológica">
+  Los cálculos se basan en el precio medio del PVPC 2026 (0,129 €/kWh). Las variaciones de precio reales pueden alterar los resultados.
+</ppn-callout>`
+  },
+  {
+    id:'t-callout-danger',
+    category:'text',
+    name:'ppn-callout — danger (red)',
+    desc:'Red callout for warnings, risks, or things to avoid.',
+    tags:['callout','danger','red','box','warning','alerta','ppn'],
+    html:`<ppn-callout type="danger" title="Atención">
+  Un equipo de clase G con uso intensivo en verano puede llegar a costar más de 170 € en tres meses de climatización.
+</ppn-callout>`
+  },
+  {
+    id:'t-quote-oscar',
+    category:'text',
+    name:'Analyst quote — Óscar Pacheco (ES)',
+    desc:'Attribution quote block. Adapt text — keep the format.',
+    tags:['quote','cita','oscar','analyst','firma','es','spain'],
+    html:`<ppn-callout type="info" title="Óscar Pacheco, analista de energía de Papernest">
   La pregunta no es solo cuánto cuesta encender el aire acondicionado, sino cuánto cambia el recibo cuando se pide más frío. Mantener la vivienda a 26 °C no tiene el mismo impacto energético que hacerlo a 24 °C, 22 °C o 20 °C durante toda la temporada.
-</div>`
+</ppn-callout>`
   },
   {
-    id:'t-quote',
-    category:'text',
-    name:'Analyst quote — Óscar Pacheco',
-    desc:'Attribution quote block with analyst signature. Replace quote text as needed.',
-    tags:['quote','cita','oscar','analyst','firma'],
-    html:`<div class="quote-block">
-  <em>"El calor no solo dispara el termómetro: también dispara la factura de la luz. Unos grados menos en el termostato pueden parecer inofensivos, pero su coste se acumula durante todo el verano. Y, a igualdad de confort, la clase energética del aparato sigue siendo, con diferencia, el factor que más pesa en el consumo."</em><br><br>
-  <strong>— Óscar Pacheco, analista de energía, Papernest.</strong>
-</div>`
-  },
-  {
-    id:'t-quote-fr',
+    id:'t-quote-romane',
     category:'text',
     name:'Analyst quote — Romane Rigaud (FR)',
-    desc:'Same quote format, attributed to Romane for French market articles.',
-    tags:['quote','cita','romane','analyst','france','french'],
-    html:`<div class="quote-block">
-  <em>"La facture de gaz ne dépend pas seulement du tarif réglementé — elle dépend aussi de la façon dont le logement est chauffé. Passer d'un contrat B0 à B1 représente une différence significative, mais c'est surtout l'efficacité énergétique du logement qui détermine le coût réel pour le ménage."</em><br><br>
-  <strong>— Romane Rigaud, analyste énergie, Papernest.</strong>
-</div>`
+    desc:'French market attribution quote. Adapt text — keep the format.',
+    tags:['quote','cita','romane','analyst','france','french','ppn'],
+    html:`<ppn-callout type="info" title="Romane Rigaud, analyste énergie, Papernest">
+  La facture de gaz ne dépend pas seulement du tarif réglementé — elle dépend aussi de la façon dont le logement est chauffé. Passer d&#39;un contrat B0 à B1 représente une différence significative.
+</ppn-callout>`
+  },
+
+  // ── PPN-TABLE ─────────────────────────────────────────────────────────────
+  {
+    id:'tb-call-hours',
+    category:'table',
+    name:'ppn-table — Call hours (with status badges)',
+    desc:'Best time slots to call a provider. Color-coded badges: green=Favorable, orange=Moyen, red=À éviter. Add mobile-tabs="true" for tab view on mobile.',
+    tags:['table','ppn','call','horaires','appeler','badge','status','mobile'],
+    html:`<ppn-table
+  mobile-tabs="true"
+  title="Meilleurs horaires pour appeler"
+  columns='["","Lundi","Mardi","Mercredi","Jeudi","Vendredi"]'
+  statuses='[{"key":"favorable","label":"Favorable","color":"green"},{"key":"moyen","label":"Moyen","color":"orange"},{"key":"a-eviter","label":"À éviter","color":"red"}]'
+  rows='[{"cells":["09:00","favorable","moyen","favorable","favorable","moyen"]},{"cells":["10:00","moyen","a-eviter","favorable","moyen","favorable"]},{"cells":["11:00","a-eviter","favorable","moyen","favorable","a-eviter"]},{"cells":["14:00","favorable","favorable","moyen","a-eviter","favorable"]},{"cells":["15:00","moyen","favorable","favorable","moyen","moyen"]}]'
+></ppn-table>`
+  },
+  {
+    id:'tb-contact-channels',
+    category:'table',
+    name:'ppn-table — Contact channels',
+    desc:'Simple text table listing recommended contact channels by reason for calling. No badges.',
+    tags:['table','ppn','contact','canal','motif','channels','simple'],
+    html:`<ppn-table
+  title="Moyen de contact selon le motif"
+  columns='["Motif","Canal recommandé","Autre"]'
+  rows='[{"cells":["Souscrire une offre","Téléphone / rappel","Site web"]},{"cells":["Question sur une facture","Téléphone / mail","Espace client"]},{"cells":["Réclamation","Courrier / mail","Téléphone"]},{"cells":["Résiliation","Courrier recommandé","Téléphone"]}]'
+></ppn-table>`
+  },
+  {
+    id:'tb-offer-comparison',
+    category:'table',
+    name:'ppn-table — Offer comparison (with savings column)',
+    desc:'Compares 3+ offers. One column highlighted in green for savings. Supports tooltip for methodology. Adapt type to "before/after" comparisons too.',
+    tags:['table','ppn','comparison','offer','savings','offre','comparatif','tableau'],
+    html:`<ppn-table
+  title="Top 3 des offres gaz"
+  columns='["Fournisseur","Offre","Prix mensuel",{"label":"Économies VS tarif réglementé","tooltip":"Estimation basée sur une consommation moyenne de 4500 kWh/an","color":"green"}]'
+  rows='[{"cells":["EDF","Tarif Bleu","82,91 €","10,73 € d&#39;économies"]},{"cells":["Engie","Offre Stable","78,00 €","8,50 € d&#39;économies"]},{"cells":["TotalEnergies","Offre Verte","75,50 €","7,20 € d&#39;économies"]}]'
+></ppn-table>`
+  },
+  {
+    id:'tb-tariff-grid',
+    category:'table',
+    name:'ppn-table — Tariff grid (with row highlight)',
+    desc:'Power levels and tariffs. One row can be highlighted with a badge (e.g. "Plus fréquent"). Use for before/after data, impact by household profile, or any data grid.',
+    tags:['table','ppn','tariff','grid','grille','power','highlight','badge','impacto','perfil'],
+    html:`<ppn-table
+  title="Grille tarifaire — Tarif Bleu EDF"
+  columns='["Puissance (kVA)","Abonnement (€ TTC/an)","Prix du kWh (€ TTC)"]'
+  rows='[{"cells":["3","121,20 €","0,2223 €"]},{"cells":["6","192,24 €","0,2223 €"],"highlight":"Plus fréquent"},{"cells":["9","267,36 €","0,2223 €"]},{"cells":["12","332,16 €","0,2223 €"]},{"cells":["15","402,00 €","0,2223 €"]}]'
+></ppn-table>`
   },
 
   // ── STRUCTURE ─────────────────────────────────────────────────────────────
@@ -477,48 +457,12 @@ const COMPONENTS = [
     desc:'Two-column tips section. Each item has an emoji icon, title, and description.',
     tags:['tips','consejos','grid','2col','icons'],
     html:`<div class="tips-grid">
-  <div class="tip-item">
-    <div class="tip-icon">🌡️</div>
-    <div>
-      <div class="tip-title">Mantén 26°C como referencia</div>
-      <p class="tip-desc">Es la temperatura recomendada para un uso eficiente. Reduce el salto térmico frente al exterior y limita la factura sin sacrificar el confort.</p>
-    </div>
-  </div>
-  <div class="tip-item">
-    <div class="tip-icon">🔧</div>
-    <div>
-      <div class="tip-title">Limpia los filtros antes de la temporada</div>
-      <p class="tip-desc">Los filtros sucios pueden reducir la eficiencia del equipo. Una limpieza anual mejora el rendimiento y prolonga la vida útil del aparato.</p>
-    </div>
-  </div>
-  <div class="tip-item">
-    <div class="tip-icon">🌙</div>
-    <div>
-      <div class="tip-title">Aprovecha la ventilación nocturna</div>
-      <p class="tip-desc">Ventila la vivienda de madrugada para reducir la carga térmica y disminuir el tiempo de funcionamiento del equipo durante el día.</p>
-    </div>
-  </div>
-  <div class="tip-item">
-    <div class="tip-icon">🪟</div>
-    <div>
-      <div class="tip-title">Refuerza las sombras</div>
-      <p class="tip-desc">Persianas, toldos y cortinas pueden reducir el aporte solar. Cerrarlas en las horas de máxima insolación tiene el mayor impacto al menor coste.</p>
-    </div>
-  </div>
-  <div class="tip-item">
-    <div class="tip-icon">♻️</div>
-    <div>
-      <div class="tip-title">Prioriza equipos de alta eficiencia</div>
-      <p class="tip-desc">Cuando haya sustitución, la clase energética es el factor clave. Un A+++ consume un 71,8% menos que un G para el mismo trabajo de refrigeración.</p>
-    </div>
-  </div>
-  <div class="tip-item">
-    <div class="tip-icon">⏰</div>
-    <div>
-      <div class="tip-title">Usa el modo programado</div>
-      <p class="tip-desc">Programa el encendido antes de llegar y el apagado antes de salir. Evita bajadas bruscas que obligan al equipo a trabajar a plena potencia.</p>
-    </div>
-  </div>
+  <div class="tip-item"><div class="tip-icon">🌡️</div><div><div class="tip-title">Mantén 26°C como referencia</div><p class="tip-desc">Es la temperatura recomendada para un uso eficiente. Reduce el salto térmico frente al exterior y limita la factura sin sacrificar el confort.</p></div></div>
+  <div class="tip-item"><div class="tip-icon">🔧</div><div><div class="tip-title">Limpia los filtros antes de la temporada</div><p class="tip-desc">Los filtros sucios pueden reducir la eficiencia del equipo. Una limpieza anual mejora el rendimiento y prolonga la vida útil del aparato.</p></div></div>
+  <div class="tip-item"><div class="tip-icon">🌙</div><div><div class="tip-title">Aprovecha la ventilación nocturna</div><p class="tip-desc">Ventila la vivienda de madrugada para reducir la carga térmica y disminuir el tiempo de funcionamiento del equipo durante el día.</p></div></div>
+  <div class="tip-item"><div class="tip-icon">🪟</div><div><div class="tip-title">Refuerza las sombras</div><p class="tip-desc">Persianas, toldos y cortinas pueden reducir el aporte solar. Cerrarlas en las horas de máxima insolación tiene el mayor impacto al menor coste.</p></div></div>
+  <div class="tip-item"><div class="tip-icon">♻️</div><div><div class="tip-title">Prioriza equipos de alta eficiencia</div><p class="tip-desc">Cuando haya sustitución, la clase energética es el factor clave. Un A+++ consume un 71,8% menos que un G para el mismo trabajo de refrigeración.</p></div></div>
+  <div class="tip-item"><div class="tip-icon">⏰</div><div><div class="tip-title">Usa el modo programado</div><p class="tip-desc">Programa el encendido antes de llegar y el apagado antes de salir. Evita bajadas bruscas que obligan al equipo a trabajar a plena potencia.</p></div></div>
 </div>`
   },
   {
@@ -594,88 +538,13 @@ const COMPONENTS = [
     tags:['css','style','required','setup','first'],
     html:SHARED_CSS
   },
-  ,{
-    id:'t-infobox-table',
-    category:'text',
-    name:'Info box with comparison table',
-    desc:'Blue background box with intro text and a 3-column before/after table.',
-    tags:['table','tabla','infobox','comparison','before after','antes despues','gas','TUR'],
-    html:`<div style="background:#dbeff7;padding:20px;border-radius:12px;margin-bottom:30px">
-  <h3 style="margin-top:0;color:#1a1a2e">¿Qué cambia en la factura?</h3>
-  <p style="color:#63697F">El incremento de la factura no responde a un único factor. La revisión de julio combina la subida del precio regulado del gas con la recuperación del IVA al 21%, vigente desde el 1 de junio. El resultado es un aumento del importe final que pagan los consumidores.</p>
-  <div style="overflow:auto">
-    <table style="width:100%;border-collapse:collapse;border:1px solid #cdd8e0">
-      <tbody>
-        <tr>
-          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Concepto</td>
-          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Antes (ABR 2026)</td>
-          <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Ahora (JUL 2026)</td>
-        </tr>
-        <tr>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Término variable TUR.2</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">3,613034 cent€/kWh</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">4,119908 cent€/kWh</td>
-        </tr>
-        <tr style="background:#f9f9f9">
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">IVA aplicado</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">10%</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">21%</td>
-        </tr>
-        <tr>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Factura mensual (hogar medio)</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">40,38 €</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">49,02 €</td>
-        </tr>
-        <tr style="background:#f0f4ff">
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0"><strong>Diferencia</strong></td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">-</td>
-          <td style="text-align:center;padding:8px;border:1px solid #e0e0e0"><strong>+8,64 €/mes (+103,70 €/año)</strong></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-  <p style="font-size:12px;color:#777;margin-top:8px">Nota: La comparación refleja el efecto conjunto de la revisión de la TUR publicada el 1 de julio y de la recuperación del IVA al 21%, vigente desde el 1 de junio de 2026.</p>
-</div>`
-  },{
-    id:'t-impact-table',
-    category:'text',
-    name:'Impact by household profile table',
-    desc:'2-column table showing annual bill impact across household consumption profiles.',
-    tags:['table','tabla','impact','impacto','perfil','hogar','annual','anual'],
-    html:`<div style="overflow:auto;margin:24px 0">
-  <table style="width:100%;border-collapse:collapse;border:1px solid #e0e0e0">
-    <tbody>
-      <tr>
-        <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Perfil</td>
-        <td style="background:#6C75F4;text-align:center;color:#fff;padding:8px;font-weight:700">Impacto anual</td>
-      </tr>
-      <tr>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar pequeño (3.000 kWh/año)</td>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+37,53 €</td>
-      </tr>
-      <tr style="background:#f9f9f9">
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar medio (9.000 kWh/año)</td>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+103,70 €</td>
-      </tr>
-      <tr>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Hogar grande (14.000 kWh/año)</td>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+154,85 €</td>
-      </tr>
-      <tr style="background:#f9f9f9">
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">Chalet (20.000 kWh/año)</td>
-        <td style="text-align:center;padding:8px;border:1px solid #e0e0e0">+222,71 €</td>
-      </tr>
-    </tbody>
-  </table>
-</div>`
-  }
-
 ];
 
 // ─── CATEGORY CONFIG ───
 const CAT = {
   chart:  {label:'Chart',   color:'#ECEAFF', text:'#3D36CC'},
   text:   {label:'Text',    color:'#E7F9F7', text:'#0a6b64'},
+  table:  {label:'Table',   color:'#DBF0FF', text:'#1a5c8a'},
   structure:{label:'Structure',color:'#FFF7E8',text:'#7A5500'},
   press:  {label:'Press',   color:'#FFF0F4', text:'#9D174D'},
 };
@@ -796,7 +665,7 @@ function filterComponents() {
 
 // ─── SIDEBAR NAV ───
 function buildSidebar() {
-  const cats = ['chart','text','structure','press'];
+  const cats = ['chart','text','table','structure','press'];
   cats.forEach(cat => {
     const comps = COMPONENTS.filter(c => c.category === cat);
     const nav = document.getElementById('nav-' + cat + 's') || document.getElementById('nav-' + cat);
